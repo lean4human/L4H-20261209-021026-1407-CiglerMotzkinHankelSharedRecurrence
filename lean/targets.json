@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-021026-1407-CiglerMotzkinHankelSharedRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all positive integers $k,m$ and all weights $t,s\\in\\mathbb C$, put $r=2^{k+m}$. Do the sequences $a_n=d_m^{(k)}(n,t,0)$ and $b_n=d_m^{(k)}(n,t+s,s)$ satisfy a common homogeneous linear recurrence of order $r$? More precisely, do there exist coefficients $c_0,\\ldots,c_{r-1}\\in\\mathbb C$ such that for every $n\\ge 0$,\n$$\na_{n+r}=\\sum_{j=0}^{r-1}c_j a_{n+j},\n\\qquad b_{n+r}=\\sum_{j=0}^{r-1}c_j b_{n+j}?\n$$",
+          "title": "Cigler’s Conjecture 2.2 on a shared recurrence for Motzkin Hankel determinants",
+          "value": "A shared recurrence would make the two determinant sequences evolve by the same rule as the boundary weight and the positive-height weight are shifted simultaneously."
+        },
+        "zh": {
+          "statement": "对任意正整数 $k,m$ 及任意权重 $t,s\\in\\mathbb C$，令 $r=2^{k+m}$。数列 $a_n=d_m^{(k)}(n,t,0)$ 与 $b_n=d_m^{(k)}(n,t+s,s)$ 是否满足同一个 $r$ 阶齐次线性递推？具体而言，是否存在系数 $c_0,\\ldots,c_{r-1}\\in\\mathbb C$，使得对每个 $n\\ge 0$，\n$$\na_{n+r}=\\sum_{j=0}^{r-1}c_j a_{n+j},\n\\qquad b_{n+r}=\\sum_{j=0}^{r-1}c_j b_{n+j}?\n$$",
+          "title": "Cigler 猜想 2.2：Motzkin 路径 Hankel 行列式的共同递推",
+          "value": "这个猜想考察同时平移边界与正高度的水平步权重后，两列行列式是否仍按同一个递推式演化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§2, p. 9, Conjecture 2.2, first sentence.",
+        "path": "README.md",
+        "prior_credit": "Cigler posed the shared recurrence in Conjecture 2.2. TrureTuring’s boundary-weighted Motzkin dossier records a computed obstruction at k = m = t = s = 1.",
+        "revision": "e060059c977b69d4185a910ede5005bca2ffdc42",
+        "sha256": "737058909b892997eba522a7a3d084c11a01a335b1e3eed40df2020ed913277a"
+      },
+      "state": "preparing",
+      "target_digest": "3db04b5ae5d1fc10db852b5e991478110b1fd3d9be6b10ba428dd92fdb7bec3c"
+    }
+  }
 }

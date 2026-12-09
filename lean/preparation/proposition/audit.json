@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero the only path has height zero and weight one. There is no up-step from negative height.",
+      "clause": "path-weights",
+      "conclusion": "The recursively computed weight sum is precisely the path sum defined in §1 and generalized in §2.",
+      "definitions": "The last-step decomposition (1.1) counts the three possibilities by their weights. The up-step contribution is zero at height zero, the horizontal weight is s there and t above, and the down-step contribution comes from height k+1.",
+      "dependencies": "Original paper pp. 1 and 9, equation (1.1) and the opening paragraph of §2. The Lean recursion is on path length.",
+      "hypotheses": "All paths remain at nonnegative heights, and up and down steps have unit weight.",
+      "nonvacuity": "For instance the length-one height-one entry is one for every pair of weights.",
+      "quantifiers": "The path length and terminal height are arbitrary natural numbers.",
+      "scope_and_credit": "Johann Cigler posed the first sentence of Conjecture 2.2 in arXiv:2204.09910v4, revised 22 June 2022. TrureTuring’s fixed dossier at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 records the numerical obstruction. Its CiglerMotzkinHankel.result and CiglerMotzkinColumn.result concern Conjectures 2.1 and 1.3 respectively. The complete disproof here is a direct Lean proof against the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matrix determinant is one by Mathlib and the paper’s convention.",
+      "clause": "hankel-determinants",
+      "conclusion": "Matrix.det gives precisely the shifted Hankel determinant in (1.4), with the specified boundary weights.",
+      "definitions": "Matrix.of on Fin n gives row and column indices 0 through n-1, with entry M at length m+i+j in column k.",
+      "dependencies": "Original paper p. 2, equation (1.4) and the following size-zero convention. Mathlib Matrix.det.",
+      "hypotheses": "The two weight choices are permitted in the same determinant definition.",
+      "nonvacuity": "For size one and k=m=1 its value is M_{1,1}=1.",
+      "quantifiers": "The determinant size n, shift m, and column height k are natural numbers.",
+      "scope_and_credit": "Johann Cigler posed the first sentence of Conjecture 2.2 in arXiv:2204.09910v4, revised 22 June 2022. TrureTuring’s fixed dossier at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 records the numerical obstruction. Its CiglerMotzkinHankel.result and CiglerMotzkinColumn.result concern Conjectures 2.1 and 1.3 respectively. The complete disproof here is a direct Lean proof against the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=m=1 the order is four. Special weights and repeated or vanishing characteristic roots remain included.",
+      "clause": "positive-indices-and-order",
+      "conclusion": "The common recurrence is of order 2^(k+m).",
+      "definitions": "The PDF shows k+m entirely in the superscript of 2. The exponent is formed over the natural numbers.",
+      "dependencies": "Conjecture 2.2 first sentence, actual PDF p. 9, and generating series (2.5)–(2.9).",
+      "hypotheses": "Both k and m are strictly positive. The weights are unrestricted.",
+      "nonvacuity": "The choice k=m=t=s=1 satisfies every condition.",
+      "quantifiers": "For every positive k,m and every complex specialization t,s.",
+      "scope_and_credit": "Johann Cigler posed the first sentence of Conjecture 2.2 in arXiv:2204.09910v4, revised 22 June 2022. TrureTuring’s fixed dossier at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 records the numerical obstruction. Its CiglerMotzkinHankel.result and CiglerMotzkinColumn.result concern Conjectures 2.1 and 1.3 respectively. The complete disproof here is a direct Lean proof against the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The window beginning at n=0 includes the size-zero determinants. The m=0 identity (2.4) is a separate claim.",
+      "clause": "one-coefficient-vector",
+      "conclusion": "Both sequences obey the same recurrence from index r onwards. The conjunction is inside the universal quantifier on n and shares the existential coefficients.",
+      "definitions": "The two sequences use (t,0) and (t+s,s) in that order. The displayed equations normalize the coefficient of the newest term to one, as for a homogeneous constant-coefficient recurrence.",
+      "dependencies": "Conjecture 2.2 first sentence and (2.5)–(2.9) establish the determinant and ordinary generating series context. The proof uses only the target and Mathlib.",
+      "hypotheses": "The coefficient vector may depend on k,m,t,s and is independent of n. The order is a length bound and permits vanishing coefficients.",
+      "nonvacuity": "At k=m=t=s=1 all four input terms of the sum of the sequences are 2 for both consecutive windows, while the outputs are 2 and 4. This exemplifies the exact quantified claim.",
+      "quantifiers": "For each k,m,t,s there exists a single coefficient vector, then for every natural n both equalities hold.",
+      "scope_and_credit": "Johann Cigler posed the first sentence of Conjecture 2.2 in arXiv:2204.09910v4, revised 22 June 2022. TrureTuring’s fixed dossier at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 records the numerical obstruction. Its CiglerMotzkinHankel.result and CiglerMotzkinColumn.result concern Conjectures 2.1 and 1.3 respectively. The complete disproof here is a direct Lean proof against the frozen target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "977ec6bc64cba15cb7cebeeeee1562bc5581de7069d9603d60d788a71eb66abd",
+  "repository": "lean4human/L4H-20261209-021026-1407-CiglerMotzkinHankelSharedRecurrence",
+  "reviewer_operation": "site-review-ngaR_ZhuKG9KCgwn2MGwg_lM8wSJdbRk20VmRcxZVdQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived PDF is byte-identical to downloaded arXiv:2204.09910v4. Inspection of p. 9 confirms the full first sentence, including both sequences, the exponent 2^(k+m) and the strict inequalities. The displayed recurrence in the frozen manuscript explicates its constant-coefficient meaning in the surrounding ordinary generating-function context. The last-step path weights and determinant indices match pp. 1–2 and 9. The frozen manuscript and registered Lean bytes match the original publication request. The bilingual statement and assumptions agree. The second sentence (2.4) is assigned to the distinct zero-shift problem. No same-target record was found in the supplied public and administrative catalogs and the later numbered queue.",
+  "source_digest": "737058909b892997eba522a7a3d084c11a01a335b1e3eed40df2020ed913277a",
+  "target_id": "proposition"
+}

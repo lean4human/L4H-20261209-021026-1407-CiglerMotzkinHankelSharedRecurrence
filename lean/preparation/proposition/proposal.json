@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M_{\\ell,k}(t,s)$ be the sum of the weights of all Motzkin paths from $(0,0)$ to $(\\ell,k)$ that stay at nonnegative height, for $\\ell,k\\ge 0$. Each up-step $(1,1)$ and down-step $(1,-1)$ has weight $1$. A horizontal step $(1,0)$ has weight $s$ at height zero and $t$ at positive height. A path's weight is the product of its step weights, with the empty product equal to $1$.",
+      "id": "path-weights",
+      "lean_fragment": "def CiglerSharedRecurrence.motzkin {R : Type*} [Semiring R] (t s : R) : ℕ → ℕ → R\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      (if k = 0 then 0 else motzkin t s n (k - 1)) +\n        (if k = 0 then s else t) * motzkin t s n k + motzkin t s n (k + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m,n\\ge 0$ define\n$$\nd_m^{(k)}(n,t,s)=\\det\\bigl(M_{m+i+j,k}(t,s)\\bigr)_{0\\le i,j<n},\n\\qquad d_m^{(k)}(0,t,s)=1.\n$$",
+      "id": "hankel-determinants",
+      "lean_fragment": "noncomputable def CiglerSharedRecurrence.hankel {R : Type*} [CommRing R]\n    (t s : R) (k m n : ℕ) : R :=\n  (Matrix.of fun i j : Fin n => motzkin t s (m + i.val + j.val) k).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all positive integers $k,m$ and all weights $t,s\\in\\mathbb C$, put $r=2^{k+m}$.",
+      "id": "positive-indices-and-order",
+      "lean_fragment": "∀ k m : ℕ, 0 < k → 0 < m → ∀ t s : ℂ,\n    let order := 2 ^ (k + m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do the sequences $a_n=d_m^{(k)}(n,t,0)$ and $b_n=d_m^{(k)}(n,t+s,s)$ satisfy a common homogeneous linear recurrence of order $r$? More precisely, do there exist coefficients $c_0,\\ldots,c_{r-1}\\in\\mathbb C$ such that for every $n\\ge 0$,\n$$\na_{n+r}=\\sum_{j=0}^{r-1}c_j a_{n+j},\n\\qquad b_{n+r}=\\sum_{j=0}^{r-1}c_j b_{n+j}?\n$$",
+      "id": "one-coefficient-vector",
+      "lean_fragment": "∃ c : Fin order → ℂ, ∀ n : ℕ,\n      CiglerSharedRecurrence.hankel t 0 k m (n + order) =\n        ∑ j : Fin order, c j * CiglerSharedRecurrence.hankel t 0 k m (n + j.val) ∧\n      CiglerSharedRecurrence.hankel (t + s) s k m (n + order) =\n        ∑ j : Fin order, c j * CiglerSharedRecurrence.hankel (t + s) s k m (n + j.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e060059c977b69d4185a910ede5005bca2ffdc42",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the shared recurrence with a single vector of constant complex coefficients for both sequences, for every positive shift and column height and every specialization of the two weights.",
+      "credit": "Johann Cigler posed the first sentence of Conjecture 2.2 in arXiv:2204.09910v4, revised 22 June 2022. TrureTuring’s fixed dossier at 63185f022feaf2e0fd83ec4ad53ca657f4ea77f2 records the numerical obstruction. Its CiglerMotzkinHankel.result and CiglerMotzkinColumn.result concern Conjectures 2.1 and 1.3 respectively. The complete disproof here is a direct Lean proof against the frozen target.",
+      "motivation": "Cigler studies generating functions of Hankel determinants of Motzkin path sums and asks whether simultaneously shifting both horizontal weights preserves a linear recurrence for positive shifts and column heights.",
+      "statement": "For all positive integers $k,m$ and all weights $t,s\\in\\mathbb C$, put $r=2^{k+m}$. Do the sequences $a_n=d_m^{(k)}(n,t,0)$ and $b_n=d_m^{(k)}(n,t+s,s)$ satisfy a common homogeneous linear recurrence of order $r$? More precisely, do there exist coefficients $c_0,\\ldots,c_{r-1}\\in\\mathbb C$ such that for every $n\\ge 0$,\n$$\na_{n+r}=\\sum_{j=0}^{r-1}c_j a_{n+j},\n\\qquad b_{n+r}=\\sum_{j=0}^{r-1}c_j b_{n+j}?\n$$",
+      "title": "Cigler’s Conjecture 2.2 on a shared recurrence for Motzkin Hankel determinants"
+    },
+    "zh": {
+      "contribution": "目标对任意正移位、正列高和复数权重，要求两列数列从指定阶数起共用一组与下标无关的线性递推系数。",
+      "credit": "Johann Cigler 于 2022 年提出原猜想。arXiv:2204.09910v4 修订于 2022 年 6 月 22 日。TrureTuring 固定档案记录 k=m=t=s=1 的反例计算，本题独立形式化该反例给出完整否证。",
+      "motivation": "Cigler 研究 Motzkin 路径权重和所构成的 Hankel 行列式生成函数，并询问对正移位和正列高，同时平移两种水平步权重时是否存在共同的线性递推。",
+      "statement": "对任意正整数 $k,m$ 及任意权重 $t,s\\in\\mathbb C$，令 $r=2^{k+m}$。数列 $a_n=d_m^{(k)}(n,t,0)$ 与 $b_n=d_m^{(k)}(n,t+s,s)$ 是否满足同一个 $r$ 阶齐次线性递推？具体而言，是否存在系数 $c_0,\\ldots,c_{r-1}\\in\\mathbb C$，使得对每个 $n\\ge 0$，\n$$\na_{n+r}=\\sum_{j=0}^{r-1}c_j a_{n+j},\n\\qquad b_{n+r}=\\sum_{j=0}^{r-1}c_j b_{n+j}?\n$$",
+      "title": "Cigler 猜想 2.2：Motzkin 路径 Hankel 行列式的共同递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-021026-1407-CiglerMotzkinHankelSharedRecurrence",
+  "review_scope": {
+    "boundary_cases": "Empty determinants equal one, paths cannot rise from negative height, and weights include zero and all specializations. The recurrence starts at index 2^(k+m).",
+    "correspondence": {
+      "conclusion": "A common homogeneous constant-coefficient recurrence of order 2^(k+m), normalized to newest-term coefficient one, valid for both sequences for every index beginning at that order.",
+      "correspondence": "The target universally binds k,m,t,s, existentially binds one coefficient vector, then universally binds the window start n. Its two determinant calls preserve the boundary and upper weights and all indexing.",
+      "definitions": "The weighted path sum uses a last-step recursion and the determinant uses the fixed column k and the length shift m+i+j.",
+      "hypotheses": "Positive k and m, all weight parameters t,s. The source uses polynomial weights, and the pointwise complex interpretation includes all integer and real specializations.",
+      "reviewer": "site-review-ngaR_ZhuKG9KCgwn2MGwg_lM8wSJdbRk20VmRcxZVdQ",
+      "scope": "The first sentence of Conjecture 2.2 addresses positive shifts. Equation (2.4) is the independent zero-shift equality. The generating-function conjectures 1.2, 1.3 and 2.1 concern other determinant families or weights.",
+      "source_statement": "Johann Cigler, arXiv:2204.09910v4, §2, p. 9, Conjecture 2.2, first sentence. The displayed exponent is k+m. Definitions in §1, pp. 1–2, and the first paragraph of §2."
+    },
+    "dependencies": "Equations (1.1), (1.4), §2’s boundary weight convention, Conjecture 2.2 and the generating-function setting (2.5)–(2.9). The Lean target imports Mathlib.Basic.Complex.Basic and Mathlib.LinearAlgebra.Matrix.Determinant.Basic.",
+    "domains": "Naturals for length, height, shift, determinant size, order and recurrence index. Complex numbers for weight parameters and recurrence coefficients.",
+    "nonvacuity": "At k=m=t=s=1, the two sequences start [1,1,2,3,3,4] and [1,1,0,-1,-1,0]. Their sum refutes the common recurrence using two consecutive windows, with the exact values certified in Lean.",
+    "preparer": "site-publication-e060059c977b69d4185a910ede5005bca2ffdc42",
+    "reviewer": "site-review-ngaR_ZhuKG9KCgwn2MGwg_lM8wSJdbRk20VmRcxZVdQ",
+    "source_sha256": "737058909b892997eba522a7a3d084c11a01a335b1e3eed40df2020ed913277a",
+    "target_digest": "3db04b5ae5d1fc10db852b5e991478110b1fd3d9be6b10ba428dd92fdb7bec3c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "§2, p. 9, Conjecture 2.2, first sentence.",
+    "path": "README.md",
+    "prior_credit": "Cigler posed the shared recurrence in Conjecture 2.2. TrureTuring’s boundary-weighted Motzkin dossier records a computed obstruction at k = m = t = s = 1.",
+    "revision": "e060059c977b69d4185a910ede5005bca2ffdc42",
+    "sha256": "737058909b892997eba522a7a3d084c11a01a335b1e3eed40df2020ed913277a"
+  },
+  "source_digest": "737058909b892997eba522a7a3d084c11a01a335b1e3eed40df2020ed913277a",
+  "sources": {
+    "README.md": {
+      "sha256": "737058909b892997eba522a7a3d084c11a01a335b1e3eed40df2020ed913277a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Complex.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\n\nopen scoped BigOperators\n\n/-- The weighted Motzkin path sum from height zero to height `k` in `n` steps,\ncomputed by the last step. Horizontal steps have weight `s` at height zero and\n`t` above it. Up and down steps have weight one. -/\ndef CiglerSharedRecurrence.motzkin {R : Type*} [Semiring R] (t s : R) : ℕ → ℕ → R\n  | 0, k => if k = 0 then 1 else 0\n  | n + 1, k =>\n      (if k = 0 then 0 else motzkin t s n (k - 1)) +\n        (if k = 0 then s else t) * motzkin t s n k + motzkin t s n (k + 1)\n\n/-- The size-`n` Hankel determinant of column `k` with shift `m` from (1.4).\nThe empty determinant is one. -/\nnoncomputable def CiglerSharedRecurrence.hankel {R : Type*} [CommRing R]\n    (t s : R) (k m n : ℕ) : R :=\n  (Matrix.of fun i j : Fin n => motzkin t s (m + i.val + j.val) k).det\n\n/-- The first sentence of Cigler's Conjecture 2.2, arXiv:2204.09910v4, p. 9.\nBoth sequences satisfy the same homogeneous linear recurrence with fixed\ncoefficients and leading coefficient one, starting at index `2 ^ (k + m)`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k m : ℕ, 0 < k → 0 < m → ∀ t s : ℂ,\n    let order := 2 ^ (k + m)\n    ∃ c : Fin order → ℂ, ∀ n : ℕ,\n      CiglerSharedRecurrence.hankel t 0 k m (n + order) =\n        ∑ j : Fin order, c j * CiglerSharedRecurrence.hankel t 0 k m (n + j.val) ∧\n      CiglerSharedRecurrence.hankel (t + s) s k m (n + order) =\n        ∑ j : Fin order, c j * CiglerSharedRecurrence.hankel (t + s) s k m (n + j.val)\n",
+    "state": "preparing",
+    "target_digest": "3db04b5ae5d1fc10db852b5e991478110b1fd3d9be6b10ba428dd92fdb7bec3c"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个猜想考察同时平移边界与正高度的水平步权重后，两列行列式是否仍按同一个递推式演化。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty determinants equal one, paths cannot rise from negative height, and weights include zero and all specializations. The recurrence starts at index 2^(k+m).",
+        "correspondence": {
+          "conclusion": "A common homogeneous constant-coefficient recurrence of order 2^(k+m), normalized to newest-term coefficient one, valid for both sequences for every index beginning at that order.",
+          "correspondence": "The target universally binds k,m,t,s, existentially binds one coefficient vector, then universally binds the window start n. Its two determinant calls preserve the boundary and upper weights and all indexing.",
+          "definitions": "The weighted path sum uses a last-step recursion and the determinant uses the fixed column k and the length shift m+i+j.",
+          "hypotheses": "Positive k and m, all weight parameters t,s. The source uses polynomial weights, and the pointwise complex interpretation includes all integer and real specializations.",
+          "reviewer": "site-review-ngaR_ZhuKG9KCgwn2MGwg_lM8wSJdbRk20VmRcxZVdQ",
+          "scope": "The first sentence of Conjecture 2.2 addresses positive shifts. Equation (2.4) is the independent zero-shift equality. The generating-function conjectures 1.2, 1.3 and 2.1 concern other determinant families or weights.",
+          "source_statement": "Johann Cigler, arXiv:2204.09910v4, §2, p. 9, Conjecture 2.2, first sentence. The displayed exponent is k+m. Definitions in §1, pp. 1–2, and the first paragraph of §2."
+        },
+        "dependencies": "Equations (1.1), (1.4), §2’s boundary weight convention, Conjecture 2.2 and the generating-function setting (2.5)–(2.9). The Lean target imports Mathlib.Basic.Complex.Basic and Mathlib.LinearAlgebra.Matrix.Determinant.Basic.",
+        "domains": "Naturals for length, height, shift, determinant size, order and recurrence index. Complex numbers for weight parameters and recurrence coefficients.",
+        "evidence": {
+          "audit_sha256": "75aaba064227ea6cd1e534b2c0f0c08b9f854cf40124ca7feb6c3a80cc58ca37",
+          "owner_pull_request": 1,
+          "proposal_sha256": "977ec6bc64cba15cb7cebeeeee1562bc5581de7069d9603d60d788a71eb66abd"
+        },
+        "nonvacuity": "At k=m=t=s=1, the two sequences start [1,1,2,3,3,4] and [1,1,0,-1,-1,0]. Their sum refutes the common recurrence using two consecutive windows, with the exact values certified in Lean.",
+        "preparer": "site-publication-e060059c977b69d4185a910ede5005bca2ffdc42",
+        "reviewer": "site-review-ngaR_ZhuKG9KCgwn2MGwg_lM8wSJdbRk20VmRcxZVdQ",
+        "source_sha256": "737058909b892997eba522a7a3d084c11a01a335b1e3eed40df2020ed913277a",
+        "target_digest": "3db04b5ae5d1fc10db852b5e991478110b1fd3d9be6b10ba428dd92fdb7bec3c"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "e060059c977b69d4185a910ede5005bca2ffdc42",
         "sha256": "737058909b892997eba522a7a3d084c11a01a335b1e3eed40df2020ed913277a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3db04b5ae5d1fc10db852b5e991478110b1fd3d9be6b10ba428dd92fdb7bec3c"
     }
   }
